@@ -72,20 +72,19 @@ INSERT INTO SAIO_HARTZAILE (harrID, Izena, Sorrera_data, NAN) VALUES
 (2, 'Goizeko Taldearen Saioa', TO_DATE('2026-03-02', 'YYYY-MM-DD'), NULL);
 
 
--- PROGRAMATU
-INSERT INTO PROGRAMATU (saioID, harrID, NAN, zbkia, Hasiera_ordua, Iraupena, Data) VALUES
-(101, 1, '45678901D', 1, TO_DATE('2026-06-01 10:00:00', 'YYYY-MM-DD HH24:MI:SS'), 60, TO_DATE('2026-06-01', 'YYYY-MM-DD'));
+-- PROGRAMATU (sin saioID)
+INSERT INTO PROGRAMATU (zbkia, NAN, harrID, Hasiera_ordua, Iraupena, Data) VALUES
+(1, '45678901D', 1, TO_DATE('2026-06-01 10:00:00', 'YYYY-MM-DD HH24:MI:SS'), 60, TO_DATE('2026-06-01', 'YYYY-MM-DD'));
 
-INSERT INTO PROGRAMATU (saioID, harrID, NAN, zbkia, Hasiera_ordua, Iraupena, Data) VALUES
-(102, 2, '45678901D', 2, TO_DATE('2026-06-02 18:00:00', 'YYYY-MM-DD HH24:MI:SS'), 90, TO_DATE('2026-06-02', 'YYYY-MM-DD'));
+INSERT INTO PROGRAMATU (zbkia, NAN, harrID, Hasiera_ordua, Iraupena, Data) VALUES
+(2, '45678901D', 2, TO_DATE('2026-06-02 18:00:00', 'YYYY-MM-DD HH24:MI:SS'), 90, TO_DATE('2026-06-02', 'YYYY-MM-DD'));
 
 
 -- ERRESERBA
 INSERT INTO ERRESERBA (id_erreserba, Data, Hasiera_ordua, Amaiera_ordua, Egoera, Sortze_data, Pertsona_NAN, Pista_Zbkia) VALUES
 (1, TO_DATE('2026-06-05', 'YYYY-MM-DD'), TO_DATE('2026-06-05 17:00:00', 'YYYY-MM-DD HH24:MI:SS'), TO_DATE('2026-06-05 18:30:00', 'YYYY-MM-DD HH24:MI:SS'), 'Konfirmatuta', TO_DATE('2026-06-01', 'YYYY-MM-DD'), '23456789B', 1);
 
-INSERT INTO ERRESERBA (id_erreserba, Data, Hasiera_ordua, Amaiera_ordua, Egoera, Sortze_data, Pertsona_NAN, Pista_Zbkia) VALUES    Egoera VARCHAR2(50),
-
+INSERT INTO ERRESERBA (id_erreserba, Data, Hasiera_ordua, Amaiera_ordua, Egoera, Sortze_data, Pertsona_NAN, Pista_Zbkia) VALUES
 (2, TO_DATE('2026-06-06', 'YYYY-MM-DD'), TO_DATE('2026-06-06 19:00:00', 'YYYY-MM-DD HH24:MI:SS'), TO_DATE('2026-06-06 20:30:00', 'YYYY-MM-DD HH24:MI:SS'), 'Konfirmatuta', TO_DATE('2026-06-02', 'YYYY-MM-DD'), '34567890C', 2);
 
 

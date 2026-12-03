@@ -26,7 +26,9 @@ CREATE TABLE HARRERAKOA (
     Kontratazio_data DATE,
     Antzintasuna NUMBER,
     Alta_data DATE,
-    CONSTRAINT fk_harrerakoa_lang FOREIGN KEY (NAN) REFERENCES LANGILEA(NAN) ON DELETE CASCADE
+    harrID NUMBER,
+    CONSTRAINT fk_harrerakoa_lang FOREIGN KEY (NAN) REFERENCES LANGILEA(NAN) ON DELETE CASCADE,
+    CONSTRAINT fk_harrerakoa_saio_hart FOREIGN KEY (harrID) REFERENCES SAIO_HARTZAILE(harrID)
 );
 
 -- 5. ENTRENATZAILEA taula (Langilearen azpiklasea)
@@ -73,7 +75,10 @@ CREATE TABLE TALDEA (
     izena VARCHAR2(50) NOT NULL,
     sorrera_data DATE,
     NAN VARCHAR2(20),
-    CONSTRAINT fk_taldea_bazkidea FOREIGN KEY (NAN) REFERENCES BAZKIDEA(NAN)
+    harrID NUMBER,
+    kont NUMBER DEFAULT 0 NOT NULL,
+    CONSTRAINT fk_taldea_bazkidea FOREIGN KEY (NAN) REFERENCES BAZKIDEA(NAN),
+    CONSTRAINT fk_taldea_saio_hart FOREIGN KEY (harrID) REFERENCES SAIO_HARTZAILE(harrID)
 );
 
 -- 11. SAIO HARTZAILE taula
@@ -82,21 +87,23 @@ CREATE TABLE SAIO_HARTZAILE (
     Izena VARCHAR2(50),
     Sorrera_data DATE,
     NAN VARCHAR2(20),
-    CONSTRAINT fk_saio_hartzaile_bazkidea FOREIGN KEY (NAN) REFERENCES BAZKIDEA(NAN)
+    taldeID NUMBER,
+    CONSTRAINT fk_saio_hartzaile_bazkidea FOREIGN KEY (NAN) REFERENCES BAZKIDEA(NAN),
+    CONSTRAINT fk_saio_hartzaile_taldea FOREIGN KEY (taldeID) REFERENCES TALDEA(taldeID)
 );
 
 -- 12. PROGRAMATU errelazio ternarioa (Pista, saio hartzaile eta entrenatzailea)
 CREATE TABLE PROGRAMATU (
-    saioID NUMBER PRIMARY KEY,
-    harrID NUMBER NOT NULL,
-    NAN VARCHAR2(20) NOT NULL,
-    zbkia NUMBER NOT NULL,
+    zbkia NUMBER,
+    NAN VARCHAR2(20),
+    harrID NUMBER,
     Hasiera_ordua DATE,
     Iraupena NUMBER,
     Data DATE,
-    CONSTRAINT fk_prog_hartzaile FOREIGN KEY (harrID) REFERENCES SAIO_HARTZAILE(harrID),
+    PRIMARY KEY (zbkia, NAN, harrID),
+    CONSTRAINT fk_prog_pista FOREIGN KEY (zbkia) REFERENCES PISTA(Zbkia),
     CONSTRAINT fk_prog_entrenatzailea FOREIGN KEY (NAN) REFERENCES ENTRENATZAILEA(NAN),
-    CONSTRAINT fk_prog_pista FOREIGN KEY (zbkia) REFERENCES PISTA(Zbkia)
+    CONSTRAINT fk_prog_hartzaile FOREIGN KEY (harrID) REFERENCES SAIO_HARTZAILE(harrID)
 );
 
 -- 13. ERRESERBA taula
@@ -118,7 +125,7 @@ CREATE TABLE PARTE_HARTU (
     Bazkide_NAN VARCHAR2(20),
     Erreserba_ID NUMBER,
     Rola VARCHAR2(50),
-    Asistentzia NUMBER(1) CHECK (Asistentzia IN (0, 1)), -- True (1) ala False (0) adierazteko
+    Asistentzia NUMBER(1) CHECK (Asistentzia IN (0, 1)),
     PRIMARY KEY (Bazkide_NAN, Erreserba_ID),
     CONSTRAINT fk_parte_bazkidea FOREIGN KEY (Bazkide_NAN) REFERENCES BAZKIDEA(NAN),
     CONSTRAINT fk_parte_erreserba FOREIGN KEY (Erreserba_ID) REFERENCES ERRESERBA(id_erreserba) ON DELETE CASCADE

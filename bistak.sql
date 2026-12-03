@@ -16,12 +16,12 @@ INSERT INTO adinGabea (NAN, izena, abizenak, jaiotze_data)
 VALUES ('PROBA_ADIN_01', 'Ane', 'Etxeberria', DATE '1990-01-01');
 
 
--- En la vista
+-- 
 SELECT *
 FROM adinGabea
 WHERE NAN = 'PROBA_ADIN_01';
 
--- En la tabla base
+-- 
 SELECT *
 FROM PERTSONA
 WHERE NAN = 'PROBA_ADIN_01';
