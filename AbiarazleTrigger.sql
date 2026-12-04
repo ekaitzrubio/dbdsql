@@ -61,3 +61,35 @@ BEGIN
 END;
 
 
+-- harrerakoak ezin dira bazkide izan eta bazkideak ezin dira harrerakoak izan
+CREATE OR REPLACE TRIGGER trg_bazkidea_ez_harrerakoa
+BEFORE INSERT OR UPDATE OF NAN ON BAZKIDEA
+FOR EACH ROW
+DECLARE
+    v_kop NUMBER;
+BEGIN
+    SELECT COUNT(*)
+    INTO v_kop
+    FROM HARRERAKOA
+    WHERE NAN = :NEW.NAN;
+
+    IF v_kop > 0 THEN
+        RAISE_APPLICATION_ERROR(-20003, 'Harrerako langile bat ezin da bazkide izan.');
+    END IF;
+END;
+
+CREATE OR REPLACE TRIGGER trg_harrerakoa_ez_bazkidea
+BEFORE INSERT OR UPDATE OF NAN ON HARRERAKOA
+FOR EACH ROW
+DECLARE
+    v_kop NUMBER;
+BEGIN
+    SELECT COUNT(*)
+    INTO v_kop
+    FROM BAZKIDEA
+    WHERE NAN = :NEW.NAN;
+
+    IF v_kop > 0 THEN
+        RAISE_APPLICATION_ERROR(-20004, 'Bazkide bat ezin da harrerako langile izan.');
+    END IF;
+END;
