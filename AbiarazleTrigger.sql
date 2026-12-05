@@ -33,6 +33,10 @@ END;
 
 -- taldekoak kontatzeko
 
+ALTER TABLE TALDEA ADD (
+    kont NUMBER DEFAULT 0 NOT NULL
+);
+
 CREATE OR REPLACE TRIGGER trg_actualizar_kont_taldea
 AFTER INSERT OR DELETE OR UPDATE OF Talde_ID ON EGON
 FOR EACH ROW
