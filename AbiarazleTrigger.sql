@@ -1,7 +1,5 @@
--- gutxienez 4 eta gehienez 6
-
 -- Erreserba soilik pista erabilgarria dagoenean
-CREATE OR REPLACE TRIGGER trg_bloquear_reserva_mantenimiento
+CREATE OR REPLACE TRIGGER trg_erreserba_blokeatu_pista_mantentze_egoeran
 BEFORE INSERT ON ERRESERBA
 FOR EACH ROW
 DECLARE
@@ -19,7 +17,7 @@ END;
 
 
 -- Emaila ondo egotea. @ eta . izatea
-CREATE OR REPLACE TRIGGER trg_validar_mail_pertsona
+CREATE OR REPLACE TRIGGER trg_pertsona_posta_elektronikoa_balidatu
 BEFORE INSERT OR UPDATE OF mail ON PERTSONA
 FOR EACH ROW
 BEGIN
@@ -37,7 +35,7 @@ ALTER TABLE TALDEA ADD (
     kont NUMBER DEFAULT 0 NOT NULL
 );
 
-CREATE OR REPLACE TRIGGER trg_actualizar_kont_taldea
+CREATE OR REPLACE TRIGGER trg_taldea_kide_kopurua_eguneratu
 AFTER INSERT OR DELETE OR UPDATE OF Talde_ID ON EGON
 FOR EACH ROW
 BEGIN
@@ -66,7 +64,7 @@ END;
 
 
 -- harrerakoak ezin dira bazkide izan eta bazkideak ezin dira harrerakoak izan
-CREATE OR REPLACE TRIGGER trg_bazkidea_ez_harrerakoa
+CREATE OR REPLACE TRIGGER trg_bazkidea_ez_izan_harrerako_langile
 BEFORE INSERT OR UPDATE OF NAN ON BAZKIDEA
 FOR EACH ROW
 DECLARE
@@ -82,7 +80,7 @@ BEGIN
     END IF;
 END;
 
-CREATE OR REPLACE TRIGGER trg_harrerakoa_ez_bazkidea
+CREATE OR REPLACE TRIGGER trg_harrerakoa_ez_izan_bazkide
 BEFORE INSERT OR UPDATE OF NAN ON HARRERAKOA
 FOR EACH ROW
 DECLARE
