@@ -44,14 +44,14 @@ CREATE TABLE ENTRENATZAILEA (
     CONSTRAINT fk_entrenatzailea_lang FOREIGN KEY (NAN) REFERENCES LANGILEA(NAN) ON DELETE CASCADE
 );
 
--- 7. BAZKIDE ENTRENATZAILEA (Especializazioa / Rol konbinatua)
+-- 7. BAZKIDE ENTRENATZAILEA (Espezializazioa / Rol konbinatua)
 CREATE TABLE BAZKIDE_ENTRENATZAILE (
     NAN VARCHAR2(20) PRIMARY KEY,
     deskontua NUMBER(5, 2),
     CONSTRAINT fk_bazkide_entrenatzaile_pers FOREIGN KEY (NAN) REFERENCES PERTSONA(NAN) ON DELETE CASCADE
 );
 
--- 8. SAIO HARTZAILE (Kategori / Batuketa entitatea)
+-- 8. SAIO HARTZAILE (Kategoria / Batuketa entitatea)
 CREATE TABLE SAIO_HARTZAILE (
     harrID NUMBER PRIMARY KEY
 );
@@ -67,7 +67,7 @@ CREATE TABLE TALDEA (
     CONSTRAINT fk_taldea_saio_hart FOREIGN KEY (harrID) REFERENCES SAIO_HARTZAILE(harrID)
 );
 
--- 10. BAZKIDEA - SAIO HARTZAILE lotura (Herentzia/Unio bidez)
+-- 10. BAZKIDEA - SAIO HARTZAILE lotura (Unio bidezko GA)
 ALTER TABLE BAZKIDEA ADD (
     harrID NUMBER UNIQUE,
     CONSTRAINT fk_bazkidea_saio_hart FOREIGN KEY (harrID) REFERENCES SAIO_HARTZAILE(harrID)
@@ -124,7 +124,7 @@ CREATE TABLE EGON (
     CONSTRAINT fk_egon_taldea FOREIGN KEY (talde_id) REFERENCES TALDEA(taldeID) ON DELETE CASCADE
 );
 
--- 16. PROGRAMATU (Relación ternaria: Pista, Entrenatzailea, Saio Hartzaile)
+-- 16. PROGRAMATU (Erlazio ternarioa: Pista, Entrenatzailea, Saio Hartzaile)
 CREATE TABLE PROGRAMATU (
     zbkia NUMBER,
     NAN VARCHAR2(20),
