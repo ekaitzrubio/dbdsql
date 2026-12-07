@@ -63,6 +63,7 @@ CREATE TABLE TALDEA (
     sorrera_data DATE,
     entrenatzaile_NAN VARCHAR2(20) NOT NULL,
     harrID NUMBER UNIQUE,
+    kont NUMBER DEFAULT 0 NOT NULL,
     CONSTRAINT fk_taldea_entrenatzailea FOREIGN KEY (entrenatzaile_NAN) REFERENCES ENTRENATZAILEA(NAN),
     CONSTRAINT fk_taldea_saio_hart FOREIGN KEY (harrID) REFERENCES SAIO_HARTZAILE(harrID)
 );
