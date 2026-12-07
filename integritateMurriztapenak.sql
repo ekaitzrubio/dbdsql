@@ -4,11 +4,11 @@ ALTER TABLE ERRESERBA
 ADD CONSTRAINT chk_erreserba_konf 
 CHECK (Egoera <> 'Konfirmatuta' OR Pista_Zbkia IS NOT NULL);
 
---2. Murriztapena (Data-konparazioa taula berean - Check)
---Deskribapena: Harrerakoa taulan, sisteman alta ofiziala emandako data (Alta_data) ezin da pertsona hori kontratatu zen eguna baino lehenagokoa izan (Kontratazio_data). Hau da, alta-datak kontratazio-data baino beranduagokoa edo berdina izan behar du beti.
-ALTER TABLE HARRERAKOA 
-ADD CONSTRAINT chk_harrerakoa_datak 
-CHECK (Alta_data >= Kontratazio_data);
+-- 2. Murriztapena (Data-konparazioa taula berean - Check)
+-- Deskribapena: Erreserba bat sortzen den eguna (Sortze_data) ezin da erreserbatutako eguna (Data) baino beranduagokoa izan; hau da, sortze-data erreserba-dataren aurrekoa edo berdina izan behar da beti.
+ALTER TABLE ERRESERBA
+ADD CONSTRAINT chk_erreserba_datak
+CHECK (Sortze_data <= Data);
 
 --3. Balio-tartearen murriztapena (Check) — Taula bakarrekoa
 --Deskribapena: Entrenamendu-saio baten iraupenak (Iraupena, minututan) balio positiboa izan behar du, eta gehienez 180 minutu (3 ordu) baino gutxiagokoa edo berdina izan behar du.
