@@ -97,7 +97,7 @@ CREATE TABLE ERRESERBA (
     data DATE,
     hasiera_ordua DATE,
     amaiera_ordua DATE,
-    egoera VARCHAR2(50) DEFAULT 'Konfirmatuta' NOT NULL,
+    egoera VARCHAR2(50) DEFAULT 'Konfirmatuta',
     sortze_data DATE,
     bazkide_NAN VARCHAR2(20) NOT NULL,
     pista_zbkia NUMBER NOT NULL,
