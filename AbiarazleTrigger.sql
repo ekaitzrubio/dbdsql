@@ -3,17 +3,22 @@ CREATE OR REPLACE TRIGGER trg_erreserba_blokeatu_pista_mantentze_egoeran
 BEFORE INSERT ON ERRESERBA
 FOR EACH ROW
 DECLARE
-    v_egoera PISTA.Egoera%TYPE;
+  v_egoera PISTA.Egoera%TYPE;
 BEGIN
-    SELECT Egoera
-    INTO v_egoera
+  IF :NEW.Pista_Zbkia IS NOT NULL THEN
+    SELECT Egoera INTO v_egoera
     FROM PISTA
     WHERE Zbkia = :NEW.Pista_Zbkia;
 
-    IF v_egoera = 'Mantentze-lanetan' THEN
-        RAISE_APPLICATION_ERROR(-20001, 'Ezin da erreserbarik egin: pista mantentze-lanetan dago.');
+    IF v_egoera IN ('Mantentze-lanetan', 'Erabileratik kanpo') THEN
+      RAISE_APPLICATION_ERROR(-20001,
+        'Ezin da erreserbarik egin: pista ez dago erabilgarri.');
     END IF;
+  END IF;
 END;
+/
+
+
 
 
 -- Emaila ondo egotea. @ eta . izatea
